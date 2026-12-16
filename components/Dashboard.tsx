@@ -160,7 +160,7 @@ function AttentionBoard({ tracks, onOpenTrack }: { tracks: GoalTrack[]; onOpenTr
         <h3 className="flex items-center gap-2 font-medium text-gray-900 mb-3">
           <AlertTriangle size={15} className="text-red-500" /> Needs attention ({attention.length})
         </h3>
-        {!attention.length ? <p className="text-sm text-gray-400">Nothing needs attention right now.</p> : (
+        {!attention.length ? <p className="text-sm text-gray-500">Nothing needs attention right now.</p> : (
           <div className="space-y-2">
             {attention.map(t => (
               <button key={t.id} onClick={() => onOpenTrack(t.id)} className="w-full text-left border border-gray-100 rounded-lg p-3 hover:border-gray-300 transition-colors">
@@ -186,7 +186,7 @@ function AttentionBoard({ tracks, onOpenTrack }: { tracks: GoalTrack[]; onOpenTr
         <h3 className="flex items-center gap-2 font-medium text-gray-900 mb-3">
           <Clock size={15} className="text-blue-600" /> Due in the next {DUE_SOON_DAYS} days ({due.length})
         </h3>
-        {!due.length ? <p className="text-sm text-gray-400">Nothing due soon.</p> : (
+        {!due.length ? <p className="text-sm text-gray-500">Nothing due soon.</p> : (
           <div className="space-y-2">
             {due.map(t => (
               <button key={t.id} onClick={() => onOpenTrack(t.id)} className="w-full text-left border border-gray-100 rounded-lg p-3 hover:border-gray-300 transition-colors">
@@ -216,7 +216,7 @@ function RecentActivity({ tracks }: { tracks: GoalTrack[] }) {
   return (
     <section className="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
       <h3 className="font-medium text-gray-900 mb-1">Recent activity</h3>
-      {!entries.length ? <p className="text-sm text-gray-400 mt-2">No updates yet.</p> : (
+      {!entries.length ? <p className="text-sm text-gray-500 mt-2">No updates yet.</p> : (
         <ul className="divide-y divide-gray-50 mt-2">
           {entries.map(e => {
             const goal = state.goals.find(g => g.id === e.goalId);
@@ -229,7 +229,7 @@ function RecentActivity({ tracks }: { tracks: GoalTrack[] }) {
                 <ProductBadge product={e.product} />
                 <span className="text-gray-500 tabular-nums">{e.progress}%</span>
                 <HealthBadge health={e.health} />
-                <span className="ml-auto text-xs text-gray-400">{timeAgo(e.at)}</span>
+                <span className="ml-auto text-xs text-gray-500">{timeAgo(e.at)}</span>
               </li>
             );
           })}
@@ -275,7 +275,7 @@ function EmptyGoals({ onAdd }: { onAdd: () => void }) {
   }
   return (
     <div className="bg-white border border-dashed border-gray-300 rounded-xl p-10 text-center">
-      <Target size={24} className="mx-auto text-gray-400 mb-2" />
+      <Target size={24} className="mx-auto text-gray-500 mb-2" />
       <p className="text-sm font-medium text-gray-900">No goal tasks here yet</p>
       <p className="text-sm text-gray-500 mt-0.5 mb-4">Add one to start tracking its steps and progress.</p>
       <div className="inline-block"><AddGoalButton onClick={onAdd} /></div>
@@ -321,7 +321,7 @@ function AllProducts({ goals, cards, onAdd }: { goals: Goal[]; cards: CardContro
         {goals.length > 0 && (
           <div className="no-print flex flex-wrap items-center gap-2 mb-2">
             <div className="relative flex-1 min-w-40">
-              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tasks..." aria-label="Search goal tasks" className="w-full border border-gray-200 rounded-lg pl-8 pr-3 py-1.5 text-sm bg-white focus:outline-none focus:border-gray-400" />
             </div>
             <select value={fscope} onChange={e => setFscope(e.target.value)} aria-label="Filter by product" className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none focus:border-gray-400">
@@ -353,7 +353,7 @@ function AllProducts({ goals, cards, onAdd }: { goals: Goal[]; cards: CardContro
       </div>
 
       {!goals.length ? <EmptyGoals onAdd={onAdd} /> : !shown.length ? (
-        <p className="text-sm text-gray-400 py-8 text-center">No goal tasks match these filters.</p>
+        <p className="text-sm text-gray-500 py-8 text-center">No goal tasks match these filters.</p>
       ) : (
         <div className="space-y-2">
           {shown.map(g => (
@@ -415,7 +415,7 @@ function ProductView({ product, visibleTracks, cards, onAdd }: { product: string
           </div>
 
           {!all.length ? <EmptyGoals onAdd={onAdd} /> : !tracks.length ? (
-            <p className="text-sm text-gray-400 py-8 text-center">No goal tasks match these filters.</p>
+            <p className="text-sm text-gray-500 py-8 text-center">No goal tasks match these filters.</p>
           ) : (
             <div className="space-y-2">
               {tracks.map(t => {
@@ -436,7 +436,7 @@ function ProductView({ product, visibleTracks, cards, onAdd }: { product: string
             {fdev && <button onClick={() => setFdev('')} className="text-xs text-gray-500 hover:text-gray-900 transition-colors">Clear filter</button>}
           </div>
           {!devs.length ? (
-            <p className="text-sm text-gray-400">No developers on {product} yet. Add them in the Team tab.</p>
+            <p className="text-sm text-gray-500">No developers on {product} yet. Add them in the Team tab.</p>
           ) : (
             <div className="divide-y divide-gray-50">
               {devs.map(m => {
@@ -490,7 +490,7 @@ function GoalCard({ goal, tracks, alwaysLabel, cards }: { goal: Goal; tracks: Go
       <button onClick={() => cards.onToggle(goal.id)} aria-expanded={expanded} aria-controls={detailsId} className="block w-full text-left p-4 rounded-xl">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <ChevronDown size={16} className={`flex-shrink-0 text-gray-400 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+            <ChevronDown size={16} className={`flex-shrink-0 text-gray-500 transition-transform ${expanded ? 'rotate-180' : ''}`} />
             <span className="font-semibold text-gray-900 min-w-0">{goal.title}</span>
           </div>
           <div className="flex items-center gap-1.5 flex-shrink-0">

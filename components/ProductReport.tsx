@@ -232,7 +232,7 @@ export default function ProductReport({ product, onSelectProduct, quarter, onSel
                 <StepBreakdown steps={averageSteps(pr.map(r => r.track))} />
               </div>
             )}
-            {!pr.length ? <p className="text-sm text-gray-400 mt-4">No goal tasks.</p> : (
+            {!pr.length ? <p className="text-sm text-gray-500 mt-4">No goal tasks.</p> : (
               <div className="overflow-x-auto mt-4">
                 <table className="w-full text-sm min-w-[720px]">
                   <thead><tr className="text-xs text-gray-500 border-b border-gray-100">
@@ -320,7 +320,7 @@ function ReportList({ icon, title, empty, rows, detail }: { icon: ReactNode; tit
       <h3 className="flex items-center gap-1.5 font-medium text-gray-900 mb-3">
         {icon} {title} ({rows.length})
       </h3>
-      {!rows.length ? <p className="text-sm text-gray-400">{empty}</p> : (
+      {!rows.length ? <p className="text-sm text-gray-500">{empty}</p> : (
         <ul className="space-y-2.5">
           {rows.map(r => (
             <li key={r.track.id}>

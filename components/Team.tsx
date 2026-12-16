@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { useData } from '@/lib/data-context';
-import { HEALTHS, Member, PRODUCTS, ROLES, AVATAR_COLORS } from '@/lib/types';
+import { HEALTHS, Member, PRODUCTS, ROLES } from '@/lib/types';
 import { averageProgress } from '@/lib/goals';
-import { HealthBadge, ProductBadge, Spinner } from '@/components/ui';
+import { Avatar, HealthBadge, ProductBadge, Spinner } from '@/components/ui';
 
 export default function Team() {
   const { state, syncStatus, addMember, updateMember, removeMember } = useData();
@@ -52,17 +52,14 @@ export default function Team() {
         {/* List */}
         <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-4 mb-4">
           {!state.members.length ? (
-            <p className="text-sm text-gray-400">No members yet.</p>
+            <p className="text-sm text-gray-500">No members yet.</p>
           ) : (
             <div className="divide-y divide-gray-50">
               {state.members.map((m, i) => {
-                const [bg, tc] = AVATAR_COLORS[i % AVATAR_COLORS.length];
                 const mt = state.tracks.filter(t => t.ownerIds.includes(m.id)).length;
                 return (
                   <div key={m.id} className="flex items-center gap-3 py-3">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0" style={{ background: bg, color: tc }}>
-                      {m.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()}
-                    </div>
+                    <Avatar name={m.name} index={i} />
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-medium text-gray-900">{m.name}</div>
                       <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
@@ -72,7 +69,7 @@ export default function Team() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="text-xs text-gray-400">{mt} goal task{mt === 1 ? '' : 's'}</span>
+                      <span className="text-xs text-gray-500">{mt} goal task{mt === 1 ? '' : 's'}</span>
                       <button onClick={() => startEdit(m)} aria-label={`Edit ${m.name}`} className="text-xs text-gray-700 border border-gray-200 px-2 py-1 rounded-lg hover:bg-gray-50 transition-colors">Edit</button>
                       <button onClick={() => handleRemove(m, mt)} aria-label={`Remove ${m.name}`} className="text-xs text-red-600 border border-red-200 px-2 py-1 rounded-lg hover:bg-red-50 transition-colors">Remove</button>
                     </div>
@@ -108,19 +105,16 @@ export default function Team() {
       <div>
         <h2 className="text-base font-semibold text-gray-900 mb-3">Workload</h2>
         {!state.members.length ? (
-          <p className="text-sm text-gray-400">No members yet.</p>
+          <p className="text-sm text-gray-500">No members yet.</p>
         ) : (
           <div className="space-y-3">
             {state.members.map((m, i) => {
               const mt = state.tracks.filter(t => t.ownerIds.includes(m.id));
-              const [bg, tc] = AVATAR_COLORS[i % AVATAR_COLORS.length];
               const byStatus = HEALTHS.map(s => ({ s, n: mt.filter(t => t.health === s).length })).filter(x => x.n > 0);
               return (
                 <div key={m.id} className="bg-white border border-gray-200 rounded-xl shadow-sm p-4">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold" style={{ background: bg, color: tc }}>
-                      {m.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase()}
-                    </div>
+                    <Avatar name={m.name} index={i} />
                     <div>
                       <div className="text-sm font-medium text-gray-900">{m.name}</div>
                       <div className="text-xs text-gray-500">{mt.length} goal task{mt.length === 1 ? '' : 's'}{mt.length ? ` · ${averageProgress(mt)}% average progress` : ''}</div>
@@ -128,7 +122,7 @@ export default function Team() {
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {byStatus.map(x => <HealthBadge key={x.s} health={x.s} count={x.n} />)}
-                    {!mt.length && <span className="text-xs text-gray-400">No goal tasks assigned yet</span>}
+                    {!mt.length && <span className="text-xs text-gray-500">No goal tasks assigned yet</span>}
                   </div>
                 </div>
               );

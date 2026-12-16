@@ -29,7 +29,7 @@ export function HealthBadge({ health, count }: { health: string; count?: number 
 export function Avatar({ name, index, size = 'md' }: { name: string; index: number; size?: 'sm' | 'md' }) {
   const [bg, tc] = AVATAR_COLORS[index % AVATAR_COLORS.length];
   const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
-  const sz = size === 'sm' ? 'w-6 h-6 text-[9px]' : 'w-9 h-9 text-xs';
+  const sz = size === 'sm' ? 'w-6 h-6 text-[10px]' : 'w-9 h-9 text-xs';
   return (
     <div className={`${sz} rounded-full flex items-center justify-center font-semibold flex-shrink-0`} style={{ background: bg, color: tc }}>
       {initials}
@@ -76,7 +76,7 @@ export function RadialProgress({ pct, size = 104, stroke = 10 }: { pct: number; 
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-2xl font-semibold text-gray-900 tabular-nums">{clamped}%</span>
-        <span className="text-[10px] text-gray-400">complete</span>
+        <span className="text-xs text-gray-500">complete</span>
       </div>
     </div>
   );
@@ -109,20 +109,20 @@ export function TrendChart({ points, from, to }: { points: number[]; from: strin
       {[0, 25, 50, 75, 100].map(g => (
         <g key={g}>
           <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke={g === 0 ? '#e5e7eb' : '#f3f4f6'} />
-          <text x={L - 5} y={y(g) + 3} textAnchor="end" fontSize={9} fill="#9ca3af">{g}</text>
+          <text x={L - 5} y={y(g) + 3} textAnchor="end" fontSize={10} fill="#6b7280">{g}</text>
         </g>
       ))}
       <path d={`${line} L ${x(pts.length - 1).toFixed(1)} ${y(0)} L ${L} ${y(0)} Z`} fill="#111827" opacity={0.05} />
       <path d={line} fill="none" stroke="#111827" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
       <circle cx={x(pts.length - 1)} cy={y(pts[pts.length - 1])} r={3} fill="#111827" />
-      <text x={L} y={H - 5} fontSize={9} fill="#9ca3af">{from}</text>
-      <text x={W - R} y={H - 5} textAnchor="end" fontSize={9} fill="#9ca3af">{to}</text>
+      <text x={L} y={H - 5} fontSize={10} fill="#6b7280">{from}</text>
+      <text x={W - R} y={H - 5} textAnchor="end" fontSize={10} fill="#6b7280">{to}</text>
     </svg>
   );
 }
 
 export function DeltaChip({ value }: { value: number }) {
-  if (value === 0) return <span className="text-xs text-gray-400 tabular-nums">±0%</span>;
+  if (value === 0) return <span className="text-xs text-gray-500 tabular-nums">±0%</span>;
   const Icon = value > 0 ? TrendingUp : TrendingDown;
   return (
     <span className={`inline-flex items-center gap-0.5 text-xs font-medium tabular-nums ${value > 0 ? 'text-green-700' : 'text-red-700'}`}>
@@ -156,13 +156,33 @@ export function Modal({ label, header, footer, width = 'max-w-lg', onClose, chil
   children: ReactNode;
 }) {
   const dialog = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  useEffect(() => { closeRef.current = onClose; });
 
+  // Runs once per open: move focus in, keep Tab inside the dialog, and give
+  // focus back to whatever opened it when it closes.
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
     dialog.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { closeRef.current(); return; }
+      if (e.key !== 'Tab' || !dialog.current) return;
+      const focusable = Array.from(dialog.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(el => el.offsetParent !== null);
+      if (!focusable.length) { e.preventDefault(); return; }
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialog.current)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      opener?.focus?.();
+    };
+  }, []);
 
   return (
     <div className="no-print fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
@@ -171,7 +191,7 @@ export function Modal({ label, header, footer, width = 'max-w-lg', onClose, chil
           <div className="min-w-0">{header}</div>
           <button onClick={onClose} aria-label="Close" className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors flex-shrink-0"><X size={16} /></button>
         </div>
-        <div className="flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{children}</div>
+        <div className="flex-1 min-h-0 overflow-y-auto [scrollbar-width:thin]">{children}</div>
         <div className="flex items-center gap-2 p-4 border-t border-gray-100">{footer}</div>
       </div>
     </div>
@@ -198,7 +218,7 @@ export function SyncBadge({ status }: { status: string }) {
 
 export function Spinner() {
   return (
-    <div className="flex items-center justify-center gap-3 py-16 text-gray-400">
+    <div className="flex items-center justify-center gap-3 py-16 text-gray-500">
       <div className="w-5 h-5 border-2 border-gray-200 border-t-gray-500 rounded-full animate-spin" />
       <span className="text-sm">Loading from Google Sheets...</span>
     </div>

@@ -8,6 +8,20 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* A visible focus ring for keyboard users. Unlayered, so it wins over
+   Tailwind's `focus:outline-none` utilities. Elements focused only from code
+   (tabindex="-1", like the modal panel) are left alone. */
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
 @media print {
   * {
     print-color-adjust: exact;
